@@ -32,6 +32,22 @@ uv run main.py
 
 No início, escolha se deseja ativar o modo de depuração e consultar as regras. Em cada rodada, selecione uma carta quando for sua vez; o computador joga automaticamente.
 
+## Criar executável com PyInstaller
+
+Com as dependências instaladas por `uv sync`, gere um executável de arquivo único:
+
+```bash
+uv run pyinstaller --clean --onefile --name bisca main.py
+```
+
+O executável será criado na pasta `dist`. No Windows, inicie o jogo com:
+
+```powershell
+.\dist\bisca.exe
+```
+
+O PyInstaller gera um executável para o sistema operacional em que o comando é executado; crie o pacote separadamente em cada sistema de destino.
+
 ## Regras
 
 - O baralho tem 40 cartas: quatro naipes com dez valores cada.

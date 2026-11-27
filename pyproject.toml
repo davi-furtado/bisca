@@ -1,0 +1,16 @@
+[project]
+name = "bisca"
+version = "1.0.0"
+description = "Jogo de baralho bisca implementado em Python"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.15"
+dependencies = [
+    "questionary>=2.1.1",
+    "rich>=15.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+]

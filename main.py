@@ -1,143 +1,38 @@
-from enum import StrEnum
-from functools import total_ordering
 from random import choice, randint, shuffle
-from typing import Any, Self
-
 from questionary import Choice, select
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
+from naipe import Naipe
+from valor import Valor
+from carta import Carta
+
 console = Console()
 
 
-class Naipe(StrEnum):
-    ESPADAS = "ESPADAS"
-    PAUS = "PAUS"
-    OUROS = "OUROS"
-    COPAS = "COPAS"
-
-    def simbolo(self) -> str:
-        simbolos = {
-            Naipe.ESPADAS: "♠",
-            Naipe.PAUS: "♣",
-            Naipe.OUROS: "♦",
-            Naipe.COPAS: "♥",
-        }
-        return simbolos[self]
-
-    def cor(self) -> str:
-        if self in (Naipe.OUROS, Naipe.COPAS):
-            return "bold red"
-        return "bold cyan"
-
-
-@total_ordering
-class Valor(StrEnum):
-    AS = "A"
-    DOIS = "2"
-    TRES = "3"
-    QUATRO = "4"
-    CINCO = "5"
-    SEIS = "6"
-    SETE = "7"
-    DAMA = "Q"
-    VALETE = "J"
-    REI = "K"
-
-    def _ordem(self) -> list["Valor"]:
-        return [
-            Valor.DOIS,
-            Valor.TRES,
-            Valor.QUATRO,
-            Valor.CINCO,
-            Valor.SEIS,
-            Valor.DAMA,
-            Valor.VALETE,
-            Valor.REI,
-            Valor.SETE,
-            Valor.AS,
-        ]
-
-    def __gt__(self, other: object) -> bool:
-        if not isinstance(other, Valor):
-            return NotImplemented
-        ordem = self._ordem()
-        return ordem.index(self) > ordem.index(other)
-
-    def __lt__(self, other: object) -> bool:
-        if not isinstance(other, Valor):
-            return NotImplemented
-        ordem = self._ordem()
-        return ordem.index(self) < ordem.index(other)
-
-    def pts(self) -> int:
-        pts_por_valor = {
-            Valor.AS: 11,
-            Valor.DOIS: 0,
-            Valor.TRES: 0,
-            Valor.QUATRO: 0,
-            Valor.CINCO: 0,
-            Valor.SEIS: 0,
-            Valor.SETE: 10,
-            Valor.DAMA: 2,
-            Valor.VALETE: 3,
-            Valor.REI: 4,
-        }
-        return pts_por_valor[self]
-
-
-class Carta:
-    def __init__(self, naipe: Naipe, valor: Valor):
-        self.naipe = naipe
-        self.valor = valor
-
-    def __str__(self) -> str:
-        return f"{self.valor}{self.naipe.simbolo()} ({self.naipe})"
-
-    def rich_str(self) -> str:
-        """Retorna a carta formatada com cores e símbolos do Rich."""
-        pts = f" [dim](+{self.valor.pts()} pts)[/dim]" if self.valor.pts() else ""
-        return f"[{self.naipe.cor()}]{self.valor}{self.naipe.simbolo()} {self.naipe}[/{self.naipe.cor()}]{pts}"
-
-    def __repr__(self) -> str:
-        return f"Carta({self.naipe!r}, {self.valor!r})"
-
-    def __eq__(self, other: Any) -> bool:
-        if not isinstance(other, Carta):
-            return NotImplemented
-        return self.naipe == other.naipe and self.valor == other.valor
-
-    def ganha_de(
-        self, other: Self, trunfo: Naipe, self_jogou_primeiro: bool = True
-    ) -> bool:
-        """Verifica se esta carta vence a outra considerando o trunfo e a ordem de jogada."""
-        if self.naipe == trunfo and other.naipe != trunfo:
-            return True
-        if self.naipe != trunfo and other.naipe == trunfo:
-            return False
-        if self.naipe == other.naipe:
-            return self.valor > other.valor
-        return self_jogou_primeiro
-
-
 def pode_jogar_carta(
-    carta: Carta, mao: list[Carta], trunfo: Naipe, sete_trunfo_jogado: bool
+    carta: Carta,
+    mao: list[Carta],
+    trunfo: Naipe,
+    sete_trunfo_jogado: bool,
 ) -> bool:
-    """Verifica se a carta pode ser jogada respeitando a trava do Ás de trunfo."""
-    eh_as_trunfo = carta.naipe == trunfo and carta.valor == Valor.AS
+    """Verifica se a carta pode ser jogada respeitando a trava do ÁS de trunfo."""
+    eh_as_trunfo = carta == Carta(trunfo, Valor.AS)
     if eh_as_trunfo and not sete_trunfo_jogado:
         return len(mao) == 1
     return True
 
 
 def escolher_carta_jogador(
-    mao: list[Carta], trunfo: Naipe, sete_trunfo_jogado: bool
+    mao: list[Carta],
+    trunfo: Naipe,
+    sete_trunfo_jogado: bool,
 ) -> Carta:
     """Exibe a mão atual do jogador e solicita a escolha de uma carta válida."""
     console.print("[bold green]Suas cartas na mão:[/bold green]")
     for c in mao:
-        console.print(f"  • {c.rich_str()}")
+        console.print(f"  - {c.rich_str()}")
     console.print()
 
     opcoes = []
@@ -154,7 +49,11 @@ def escolher_carta_jogador(
                 )
             )
 
-    return select("Escolha uma carta para jogar:", choices=opcoes).ask()
+    return select(
+        "Escolha uma carta para jogar:",
+        choices=opcoes,
+        instruction="",
+    ).ask()
 
 
 def _menor_carta(cartas: list[Carta], trunfo: Naipe) -> Carta:
@@ -267,6 +166,7 @@ modo_debug = select(
         {"name": "Não (Jogo normal)", "value": False},
         {"name": "Sim (Modo Debug)", "value": True},
     ],
+    instruction="",
 ).ask()
 
 explicacao = select(
@@ -275,6 +175,7 @@ explicacao = select(
         {"name": "Não", "value": False},
         {"name": "Sim", "value": True},
     ],
+    instruction="",
 ).ask()
 
 if explicacao:

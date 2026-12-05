@@ -190,6 +190,15 @@ if explicacao:
         )
     )
 
+bateu = select(
+    "Bate ou Corta?",
+    choices=[
+        {"name": "Corta (trunfo aleatório)", "value": False},
+        {"name": "Bate (trunfo de Copas)", "value": True},
+    ],
+    instruction="",
+).ask()
+
 baralho = [Carta(naipe, valor) for naipe in Naipe for valor in Valor]
 shuffle(baralho)
 
@@ -197,7 +206,7 @@ trunfo: Naipe | None = None
 carta_trunfo: Carta | None = None
 
 for i in range(len(baralho) - 1, -1, -1):
-    if not baralho[i].valor.pts():
+    if not baralho[i].valor.pts() and (not bateu or baralho[i].naipe == Naipe.COPAS):
         carta_trunfo = baralho.pop(i)
         trunfo = carta_trunfo.naipe
         baralho.insert(0, carta_trunfo)

@@ -33,16 +33,14 @@ def _montes_vazios() -> dict[Jogador, list[Carta]]:
     return {jogador: [] for jogador in Jogador}
 
 
-def virar_trunfo(baralho: list[Carta], bateu: bool) -> Carta:
-    """Vira a carta do trunfo e a coloca no fundo do baralho.
+def virar_trunfo(baralho: list[Carta]) -> Carta:
+    """Sorteia a carta do trunfo e a coloca no fundo do baralho.
 
-    A carta virada nunca é 7 nem Ás. Quem bate vira a última carta do baralho (ou
-    a permitida mais próxima do fundo); quem corta vira uma em posição aleatória.
+    Se sair um 7 ou Ás, outra carta é sorteada.
     """
-    # Ao cortar, é preciso sortear entre todas as permitidas: procurar a partir
-    # do topo daria mais 7 e Ás a quem recebe a primeira mão.
-    permitidas = [c for c in baralho if c.valor not in (Valor.SETE, Valor.AS)]
-    carta = permitidas[0] if bateu else choice(permitidas)
+    carta = choice(baralho)
+    while carta.valor in (Valor.SETE, Valor.AS):
+        carta = choice(baralho)
     baralho.remove(carta)
     baralho.insert(0, carta)
     return carta
@@ -60,12 +58,12 @@ class Partida:
     rodada: int = 1
 
     @classmethod
-    def nova(cls, bateu: bool) -> Self:
+    def nova(cls) -> Self:
         """Embaralha, vira o trunfo, distribui as mãos e sorteia quem começa."""
         baralho = [Carta(naipe, valor) for naipe in Naipe for valor in Valor]
         shuffle(baralho)
 
-        carta_trunfo = virar_trunfo(baralho, bateu)
+        carta_trunfo = virar_trunfo(baralho)
         maos = {j: [baralho.pop() for _ in range(CARTAS_NA_MAO)] for j in Jogador}
         return cls(carta_trunfo, baralho, maos, lider=choice(list(Jogador)))
 

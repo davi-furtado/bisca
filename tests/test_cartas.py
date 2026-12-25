@@ -56,3 +56,37 @@ def test_cartas_iguais_contam_uma_vez_em_conjunto():
 )
 def test_ganha_de(carta, outra, primeiro, vence):
     assert Carta(*carta).ganha_de(Carta(*outra), Naipe.COPAS, primeiro) is vence
+
+
+@pytest.mark.parametrize(
+    "valor, pontos",
+    list(zip(FORCA_CRESCENTE, [0, 0, 0, 0, 0, 2, 3, 4, 10, 11], strict=True)),
+)
+def test_pontos_de_cada_valor(valor, pontos):
+    assert valor.pts() == pontos
+
+
+@pytest.mark.parametrize(
+    "comparar",
+    [
+        Valor.__lt__,
+        Valor.__le__,
+        Valor.__gt__,
+        Valor.__ge__,
+    ],
+)
+def test_comparacao_com_outro_tipo_nao_e_suportada(comparar):
+    assert comparar(Valor.AS, "A") is NotImplemented
+
+
+def test_texto_da_carta():
+    assert str(Carta(Naipe.PAUS, Valor.AS)) == "A♣ (PAUS)"
+
+
+def test_texto_colorido_so_mostra_pontos_quando_ha():
+    assert Carta(Naipe.PAUS, Valor.AS).rich_str() == (
+        "[bold cyan]A♣ PAUS[/bold cyan] [dim](+11 pts)[/dim]"
+    )
+    assert Carta(Naipe.COPAS, Valor.DOIS).rich_str() == (
+        "[bold red]2♥ COPAS[/bold red]"
+    )

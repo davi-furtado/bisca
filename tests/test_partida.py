@@ -22,7 +22,7 @@ def montar(mao_voce, mao_pc, baralho=(), primeiro=VOCE):
 
 
 def test_distribuicao_inicial():
-    partida = Partida.nova(bateu=False)
+    partida = Partida.nova()
     cartas = partida.maos[VOCE] + partida.maos[PC] + partida.baralho
     assert len(partida.maos[VOCE]) == len(partida.maos[PC]) == 3
     assert len(set(cartas)) == 40
@@ -30,28 +30,16 @@ def test_distribuicao_inicial():
     assert partida.baralho[0] == partida.carta_trunfo
 
 
-def test_bater_vira_a_ultima_carta_do_baralho():
-    ultima, meio, topo = (
-        Carta(Naipe.PAUS, v) for v in (Valor.REI, Valor.DOIS, Valor.TRES)
-    )
-    baralho = [ultima, meio, topo]
-    assert virar_trunfo(baralho, bateu=True) == ultima
-    assert baralho == [ultima, meio, topo]
+def test_carta_virada_vai_para_o_fundo_do_baralho():
+    baralho = [Carta(Naipe.PAUS, v) for v in (Valor.AS, Valor.DOIS, Valor.SETE)]
+    assert virar_trunfo(baralho) == Carta(Naipe.PAUS, Valor.DOIS)
+    assert baralho[0] == Carta(Naipe.PAUS, Valor.DOIS)
+    assert len(baralho) == 3
 
 
-def test_bater_pula_sete_e_as_no_fundo_do_baralho():
-    sete, as_, dama, topo = (
-        Carta(Naipe.OUROS, v) for v in (Valor.SETE, Valor.AS, Valor.DAMA, Valor.TRES)
-    )
-    baralho = [sete, as_, dama, topo]
-    assert virar_trunfo(baralho, bateu=True) == dama
-    assert baralho == [dama, sete, as_, topo]
-
-
-@pytest.mark.parametrize("bateu", [False, True])
-def test_carta_virada_pode_ser_qualquer_uma_menos_sete_e_as(bateu):
+def test_carta_virada_pode_ser_qualquer_uma_menos_sete_e_as():
     random.seed(0)
-    viradas = {Partida.nova(bateu).carta_trunfo for _ in range(2000)}
+    viradas = {Partida.nova().carta_trunfo for _ in range(2000)}
     permitidos = set(Valor) - {Valor.SETE, Valor.AS}
     assert viradas == {Carta(n, v) for n in Naipe for v in permitidos}
 
@@ -127,7 +115,7 @@ def test_vencedor_da_partida(voce, pc, esperado):
 def test_partidas_completas_tem_20_rodadas_e_120_pontos():
     random.seed(0)
     for _ in range(200):
-        partida = Partida.nova(bateu=False)
+        partida = Partida.nova()
         while not partida.terminou:
             for jogador in partida.ordem():
                 oponente = partida.mesa.get(jogador.oponente)
@@ -143,8 +131,7 @@ def test_partidas_completas_tem_20_rodadas_e_120_pontos():
         assert partida.pontos(VOCE) + partida.pontos(PC) == 120
 
 
-@pytest.mark.parametrize("bateu", [False, True])
-def test_distribuicao_nao_favorece_nenhum_jogador(bateu):
+def test_distribuicao_nao_favorece_nenhum_jogador():
     # A forma de escolher a carta virada não pode deixar as cartas com pontos
     # no topo do monte, que vai para quem recebe a mão primeiro.
     random.seed(0)
@@ -152,7 +139,7 @@ def test_distribuicao_nao_favorece_nenhum_jogador(bateu):
     media = {
         jogador: sum(
             c.valor.pts()
-            for partida in (Partida.nova(bateu) for _ in range(partidas))
+            for partida in (Partida.nova() for _ in range(partidas))
             for c in partida.maos[jogador]
         )
         / partidas

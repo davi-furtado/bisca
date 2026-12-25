@@ -46,16 +46,6 @@ def perguntar_ver_regras() -> bool:
     )
 
 
-def perguntar_bateu() -> bool:
-    return _perguntar(
-        "Bate ou Corta?",
-        [
-            Choice("Corta (vira uma carta do meio do baralho)", value=False),
-            Choice("Bate (vira a última carta do baralho)", value=True),
-        ],
-    )
-
-
 def exibir_regras() -> None:
     console.print(
         Panel(

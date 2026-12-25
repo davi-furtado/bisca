@@ -35,7 +35,7 @@ def jogar() -> None:
     if interface.perguntar_ver_regras():
         interface.exibir_regras()
 
-    partida = Partida.nova(bateu=interface.perguntar_bateu())
+    partida = Partida.nova()
     interface.exibir_inicio(partida)
     while not partida.terminou:
         jogar_rodada(partida, modo_debug)

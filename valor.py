@@ -1,8 +1,6 @@
-from functools import total_ordering
 from enum import StrEnum
 
 
-@total_ordering
 class Valor(StrEnum):
     AS = "A"
     DOIS = "2"
@@ -15,43 +13,53 @@ class Valor(StrEnum):
     VALETE = "J"
     REI = "K"
 
-    def _ordem(self) -> list["Valor"]:
-        return [
-            Valor.DOIS,
-            Valor.TRES,
-            Valor.QUATRO,
-            Valor.CINCO,
-            Valor.SEIS,
-            Valor.DAMA,
-            Valor.VALETE,
-            Valor.REI,
-            Valor.SETE,
-            Valor.AS,
-        ]
+    # Os quatro operadores são explícitos porque StrEnum já os herda de str em
+    # ordem alfabética, e functools.total_ordering não substitui os herdados.
+    def __lt__(self, other: object) -> bool:
+        if not isinstance(other, Valor):
+            return NotImplemented
+        return self.forca() < other.forca()
+
+    def __le__(self, other: object) -> bool:
+        if not isinstance(other, Valor):
+            return NotImplemented
+        return self.forca() <= other.forca()
 
     def __gt__(self, other: object) -> bool:
         if not isinstance(other, Valor):
             return NotImplemented
-        ordem = self._ordem()
-        return ordem.index(self) > ordem.index(other)
+        return self.forca() > other.forca()
 
-    def __lt__(self, other: object) -> bool:
+    def __ge__(self, other: object) -> bool:
         if not isinstance(other, Valor):
             return NotImplemented
-        ordem = self._ordem()
-        return ordem.index(self) < ordem.index(other)
+        return self.forca() >= other.forca()
+
+    def forca(self) -> int:
+        """Posição do valor na ordem da Bisca, da mais fraca à mais forte."""
+        return _ORDEM.index(self)
 
     def pts(self) -> int:
-        pts_por_valor = {
-            Valor.AS: 11,
-            Valor.DOIS: 0,
-            Valor.TRES: 0,
-            Valor.QUATRO: 0,
-            Valor.CINCO: 0,
-            Valor.SEIS: 0,
-            Valor.SETE: 10,
-            Valor.DAMA: 2,
-            Valor.VALETE: 3,
-            Valor.REI: 4,
-        }
-        return pts_por_valor[self]
+        return _PONTOS.get(self, 0)
+
+
+_ORDEM = (
+    Valor.DOIS,
+    Valor.TRES,
+    Valor.QUATRO,
+    Valor.CINCO,
+    Valor.SEIS,
+    Valor.DAMA,
+    Valor.VALETE,
+    Valor.REI,
+    Valor.SETE,
+    Valor.AS,
+)
+
+_PONTOS = {
+    Valor.AS: 11,
+    Valor.SETE: 10,
+    Valor.REI: 4,
+    Valor.VALETE: 3,
+    Valor.DAMA: 2,
+}

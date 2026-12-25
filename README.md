@@ -52,10 +52,10 @@ O PyInstaller gera um executável para o sistema operacional em que o comando é
 
 - O baralho tem 40 cartas: quatro naipes com dez valores cada.
 - Cada jogador começa com três cartas. Após cada rodada, os jogadores compram cartas enquanto houver cartas no monte.
-- Antes de começar, escolha **Bate** (o trunfo será Copas) ou **Corta** (o trunfo é aleatório).
-- O naipe da carta virada define o **trunfo**, que vence cartas dos outros naipes. A carta virada nunca vale pontos e é a última a ser comprada.
+- Antes de começar, escolha **Corta** (vira uma carta em posição aleatória do baralho) ou **Bate** (vira a última carta do baralho).
+- O naipe da carta virada define o **trunfo**, que vence cartas dos outros naipes. Ela pode ser qualquer carta, menos 7 ou Ás, e é a última a ser comprada. Se quem bateu encontrar um 7 ou Ás, vale a carta seguinte, a partir do fundo.
 - Dentro do mesmo naipe, vence a carta de maior força. Se as cartas forem de naipes diferentes e nenhuma for trunfo, vence quem começou a rodada.
-- O Ás de trunfo só pode ser jogado depois que o 7 de trunfo sair, a não ser que seja a última carta da mão.
+- O Ás de trunfo só pode ser jogado depois que o 7 de trunfo sair, a não ser que seja a última carta da mão. Ele pode ser jogado na mesma rodada em que o 7 sai, capturando-o.
 - O objetivo é marcar mais de 60 pontos. Os valores são:
 
 | Carta | Pontos |

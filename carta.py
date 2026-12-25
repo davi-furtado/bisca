@@ -1,12 +1,14 @@
+from dataclasses import dataclass
+from typing import Self
+
 from naipe import Naipe
 from valor import Valor
-from typing import Any, Self
 
 
+@dataclass(frozen=True)
 class Carta:
-    def __init__(self, naipe: Naipe, valor: Valor):
-        self.naipe = naipe
-        self.valor = valor
+    naipe: Naipe
+    valor: Valor
 
     def __str__(self) -> str:
         return f"{self.valor}{self.naipe.simbolo()} ({self.naipe})"
@@ -15,14 +17,6 @@ class Carta:
         """Retorna a carta formatada com cores e símbolos do Rich."""
         pts = f" [dim](+{self.valor.pts()} pts)[/dim]" if self.valor.pts() else ""
         return f"[{self.naipe.cor()}]{self.valor}{self.naipe.simbolo()} {self.naipe}[/{self.naipe.cor()}]{pts}"
-
-    def __repr__(self) -> str:
-        return f"Carta({self.naipe!r}, {self.valor!r})"
-
-    def __eq__(self, other: Any) -> bool:
-        if not isinstance(other, Carta):
-            return NotImplemented
-        return self.naipe == other.naipe and self.valor == other.valor
 
     def ganha_de(
         self,

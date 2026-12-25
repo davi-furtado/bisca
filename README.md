@@ -4,7 +4,7 @@ Uma versão de linha de comando do jogo de cartas **Bisca**, feita em Python. Jo
 
 ## Requisitos
 
-- Python 3.15 ou superior
+- Python 3.11 ou superior
 - `uv` (ou `pip`)
 
 > [!TIP]
@@ -30,7 +30,7 @@ Inicie o jogo com:
 uv run main.py
 ```
 
-No início, escolha se deseja ativar o modo de depuração e consultar as regras. Em cada rodada, selecione uma carta quando for sua vez; o computador joga automaticamente.
+No início, escolha se deseja ativar o modo de depuração e consultar as regras. Em cada rodada, selecione uma carta quando for sua vez; o computador joga automaticamente. Pressione Ctrl+C para sair a qualquer momento.
 
 ## Criar executável com PyInstaller
 
@@ -52,9 +52,10 @@ O PyInstaller gera um executável para o sistema operacional em que o comando é
 
 - O baralho tem 40 cartas: quatro naipes com dez valores cada.
 - Cada jogador começa com três cartas. Após cada rodada, os jogadores compram cartas enquanto houver cartas no monte.
-- O naipe da carta virada define o **trunfo**, que vence cartas dos outros naipes.
+- Antes de começar, escolha **Bate** (o trunfo será Copas) ou **Corta** (o trunfo é aleatório).
+- O naipe da carta virada define o **trunfo**, que vence cartas dos outros naipes. A carta virada nunca vale pontos e é a última a ser comprada.
 - Dentro do mesmo naipe, vence a carta de maior força. Se as cartas forem de naipes diferentes e nenhuma for trunfo, vence quem começou a rodada.
-- O Ás de trunfo só pode ser jogado depois que o 7 de trunfo sair.
+- O Ás de trunfo só pode ser jogado depois que o 7 de trunfo sair, a não ser que seja a última carta da mão.
 - O objetivo é marcar mais de 60 pontos. Os valores são:
 
 | Carta | Pontos |
@@ -67,3 +68,20 @@ O PyInstaller gera um executável para o sistema operacional em que o comando é
 | Demais cartas | 0 |
 
 O modo de depuração mostra as cartas do computador, o topo do monte, o placar parcial e uma explicação da jogada escolhida pelo computador.
+
+## Desenvolvimento
+
+Execute os testes com:
+
+```bash
+uv run pytest
+```
+
+| Arquivo | Responsabilidade |
+| --- | --- |
+| `main.py` | Conduz o jogo, ligando a partida à interface |
+| `interface.py` | Menus e mensagens no terminal |
+| `partida.py` | Estado da partida: distribuição, rodadas, compras e pontuação |
+| `estrategia.py` | Decisões do computador |
+| `regras.py` | Trava do Ás de trunfo |
+| `carta.py`, `naipe.py`, `valor.py` | Cartas, naipes e valores |

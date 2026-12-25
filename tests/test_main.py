@@ -7,6 +7,8 @@ from prompt_toolkit.application import create_app_session
 from prompt_toolkit.input import create_pipe_input
 from prompt_toolkit.output import DummyOutput
 
+from partida import Partida
+
 ENTER, BAIXO, CTRL_C = "\r", "\x1b[B", "\x03"
 
 
@@ -35,12 +37,17 @@ def test_joga_uma_partida_ate_o_fim(executar):
     assert "Regras da Bisca" not in saida
 
 
-def test_opcoes_do_menu_sao_respeitadas(executar):
+def test_opcoes_do_menu_sao_respeitadas(executar, monkeypatch):
+    escolhas = []
+    nova = Partida.nova
+    monkeypatch.setattr(
+        Partida, "nova", lambda bateu: escolhas.append(bateu) or nova(bateu)
+    )
     codigo, saida = executar((BAIXO + ENTER) * 3 + ENTER * 20)
     assert codigo == 0
     assert "MODO DE DEPURAÇÃO" in saida
     assert "Regras da Bisca" in saida
-    assert "O trunfo da partida é: ♥ COPAS" in saida
+    assert escolhas == [True]
 
 
 @pytest.mark.parametrize("respostas_antes", [0, 1, 2, 3])

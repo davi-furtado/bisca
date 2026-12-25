@@ -50,8 +50,8 @@ def perguntar_bateu() -> bool:
     return _perguntar(
         "Bate ou Corta?",
         [
-            Choice("Corta (trunfo aleatório)", value=False),
-            Choice("Bate (trunfo de Copas)", value=True),
+            Choice("Corta (vira uma carta do meio do baralho)", value=False),
+            Choice("Bate (vira a última carta do baralho)", value=True),
         ],
     )
 

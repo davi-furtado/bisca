@@ -116,6 +116,7 @@ bisca/
 │   └── test_regras.py
 ├── .dockerignore
 ├── .editorconfig
+├── .gitattributes
 ├── .gitignore
 ├── .python-version
 ├── carta.py       # cards

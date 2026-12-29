@@ -1,8 +1,33 @@
+<div align="center">
+
 # Bisca
+
+_O jogo de cartas Bisca no terminal, contra o computador._
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green?style=for-the-badge)](LICENSE)
+
+🇧🇷 Português | [🇺🇸 English](en.md)
+
+</div>
+
+## Sobre
 
 Uma versão de linha de comando do jogo de cartas **Bisca**, feita em Python. Jogue contra o computador, acompanhe a pontuação e, se quiser, veja as cartas e as decisões do adversário no modo de depuração.
 
-## Requisitos
+![Partida de Bisca no terminal, com o trunfo, as cartas da mão e a escolha da jogada](docs/capa.webp)
+
+## Funcionalidades
+
+- Partida contra o computador, com placar.
+- Regras da Bisca explicadas no próprio jogo.
+- Modo de depuração, que mostra as cartas do computador e o motivo de cada jogada dele.
+- Pode virar um executável único, sem precisar do Python para jogar.
+
+## Instalação
+
+### Requisitos
 
 - Python 3.11 ou superior
 - `uv` (ou `pip`)
@@ -14,15 +39,15 @@ Uma versão de linha de comando do jogo de cartas **Bisca**, feita em Python. Jo
 > pip install uv
 > ```
 
-## Instalação
-
-No terminal, na pasta do projeto, instale as dependências:
+### Passo a passo
 
 ```bash
+git clone https://github.com/davi-furtado/bisca.git
+cd bisca
 uv sync
 ```
 
-## Como jogar
+## Como usar
 
 Inicie o jogo com:
 
@@ -31,22 +56,6 @@ uv run main.py
 ```
 
 No início, escolha se deseja ativar o modo de depuração e consultar as regras. Em cada rodada, selecione uma carta quando for sua vez; o computador joga automaticamente. Pressione Ctrl+C para sair a qualquer momento.
-
-## Criar executável com PyInstaller
-
-Com as dependências instaladas por `uv sync`, gere um executável de arquivo único:
-
-```bash
-uv run pyinstaller --clean --onefile --name bisca main.py
-```
-
-O executável será criado na pasta `dist`. No Windows, inicie o jogo com:
-
-```powershell
-.\dist\bisca.exe
-```
-
-O PyInstaller gera um executável para o sistema operacional em que o comando é executado; crie o pacote separadamente em cada sistema de destino.
 
 ## Regras
 
@@ -70,6 +79,8 @@ O modo de depuração mostra as cartas do computador, o topo do monte, o placar 
 
 ## Desenvolvimento
 
+### Testes e estrutura
+
 Execute os testes com:
 
 ```bash
@@ -84,3 +95,43 @@ uv run pytest
 | `estrategia.py` | Decisões do computador |
 | `regras.py` | Trava do Ás de trunfo |
 | `carta.py`, `naipe.py`, `valor.py` | Cartas, naipes e valores |
+
+### Criar executável com PyInstaller
+
+Com as dependências instaladas por `uv sync`, gere um executável de arquivo único:
+
+```bash
+uv run pyinstaller --clean --onefile --name bisca main.py
+```
+
+O executável será criado na pasta `dist`. No Windows, inicie o jogo com:
+
+```powershell
+.\dist\bisca.exe
+```
+
+O PyInstaller gera um executável para o sistema operacional em que o comando é executado; crie o pacote separadamente em cada sistema de destino.
+
+## Histórico de versões
+
+Ainda não há versões publicadas. Todas as mudanças estão no [histórico de commits](https://github.com/davi-furtado/bisca/commits/main).
+
+## Como contribuir
+
+Encontrou um erro ou tem uma ideia? Abra uma [issue](https://github.com/davi-furtado/bisca/issues). Para enviar uma mudança:
+
+1. Faça um [fork](https://github.com/davi-furtado/bisca/fork) do repositório.
+2. Crie um branch: `git checkout -b minha-mudanca`.
+3. Faça o commit: `git commit -m "Descreva a mudança"`.
+4. Envie o branch: `git push origin minha-mudanca`.
+5. Abra um pull request.
+
+Antes de enviar, rode os testes com `uv run pytest`.
+
+## Autores
+
+- [Davi Reis Furtado](https://github.com/davi-furtado)
+
+## Licença
+
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).

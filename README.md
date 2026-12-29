@@ -90,7 +90,7 @@ O modo de depuração mostra as cartas do computador, o topo do monte, o placar 
 
 ## Desenvolvimento
 
-### Testes e estrutura
+### Testes
 
 Execute os testes com:
 
@@ -98,14 +98,41 @@ Execute os testes com:
 uv run pytest
 ```
 
-| Arquivo | Responsabilidade |
-| --- | --- |
-| `main.py` | Conduz o jogo, ligando a partida à interface |
-| `interface.py` | Menus e mensagens no terminal |
-| `partida.py` | Estado da partida: distribuição, rodadas, compras e pontuação |
-| `estrategia.py` | Decisões do computador |
-| `regras.py` | Trava do Ás de trunfo |
-| `carta.py`, `naipe.py`, `valor.py` | Cartas, naipes e valores |
+### Estrutura
+
+Gerada com o [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n`); os comentários foram acrescentados à mão:
+
+```text
+bisca/
+├── docs/
+│   └── capa.webp
+├── tests/         # testes automáticos
+│   ├── test_cartas.py
+│   ├── test_estrategia.py
+│   ├── test_interface.py
+│   ├── test_main.py
+│   ├── test_naipe.py
+│   ├── test_partida.py
+│   └── test_regras.py
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .python-version
+├── carta.py       # cartas
+├── Dockerfile     # imagem Docker
+├── en.md          # este README em inglês
+├── estrategia.py  # decisões do computador
+├── interface.py   # menus e mensagens no terminal
+├── LICENSE
+├── main.py        # conduz o jogo, ligando a partida à interface
+├── naipe.py       # naipes
+├── partida.py     # estado da partida: distribuição, rodadas, compras e pontuação
+├── pyproject.toml
+├── README.md
+├── regras.py      # trava do Ás de trunfo
+├── uv.lock
+└── valor.py       # valores
+```
 
 ### Criar executável com PyInstaller
 

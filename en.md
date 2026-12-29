@@ -8,7 +8,7 @@ _The card game Bisca in the terminal, against the computer._
 ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
 [![License MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 
-🇺🇸 English | [🇧🇷 Português](README.md)
+[🇧🇷 Português](README.md) | 🇺🇸 English
 
 </div>
 

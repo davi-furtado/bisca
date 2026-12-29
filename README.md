@@ -47,6 +47,17 @@ cd bisca
 uv sync
 ```
 
+### Com Docker
+
+Em vez dos passos acima, com o [Docker](https://docs.docker.com/get-started/get-docker/) instalado, rode na pasta do projeto:
+
+```bash
+docker build -t bisca .
+docker run --rm -it bisca
+```
+
+O `-it` é necessário, porque o jogo é controlado pelo teclado.
+
 ## Como usar
 
 Inicie o jogo com:

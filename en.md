@@ -90,7 +90,7 @@ Debug mode shows the computer's cards, the top of the stock, the partial score a
 
 ## Development
 
-### Tests and structure
+### Tests
 
 Run the tests with:
 
@@ -98,14 +98,41 @@ Run the tests with:
 uv run pytest
 ```
 
-| File | Responsibility |
-| --- | --- |
-| `main.py` | Runs the game, connecting the match to the interface |
-| `interface.py` | Menus and messages in the terminal |
-| `partida.py` | Match state: dealing, rounds, drawing and scoring |
-| `estrategia.py` | The computer's decisions |
-| `regras.py` | The rule that locks the trump ace |
-| `carta.py`, `naipe.py`, `valor.py` | Cards, suits and values |
+### Structure
+
+Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n`); the comments were added by hand:
+
+```text
+bisca/
+├── docs/
+│   └── capa.webp
+├── tests/         # automated tests
+│   ├── test_cartas.py
+│   ├── test_estrategia.py
+│   ├── test_interface.py
+│   ├── test_main.py
+│   ├── test_naipe.py
+│   ├── test_partida.py
+│   └── test_regras.py
+├── .dockerignore
+├── .editorconfig
+├── .gitignore
+├── .python-version
+├── carta.py       # cards
+├── Dockerfile     # Docker image
+├── en.md
+├── estrategia.py  # the computer's decisions
+├── interface.py   # menus and messages in the terminal
+├── LICENSE
+├── main.py        # runs the game, linking the match to the interface
+├── naipe.py       # suits
+├── partida.py     # match state: dealing, rounds, draws and score
+├── pyproject.toml
+├── README.md      # this README in Portuguese
+├── regras.py      # trump Ace lock
+├── uv.lock
+└── valor.py       # ranks
+```
 
 ### Building an executable with PyInstaller
 

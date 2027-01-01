@@ -4,9 +4,8 @@
 
 _O jogo de cartas Bisca no terminal, contra o computador._
 
-<img src="docs/icons/python.svg" width="48" height="48" alt="Python" title="Python" />
-<img src="docs/icons/pytest.svg" width="48" height="48" alt="pytest" title="pytest" />
-
+![Python](docs/icons/python.svg)
+![pytest](docs/icons/pytest.svg)
 [![Licença MIT](docs/icons/licenca-mit.svg)](LICENSE)
 
 🇧🇷 Português | [🇺🇸 English](en.md)

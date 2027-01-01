@@ -4,9 +4,10 @@
 
 _The card game Bisca in the terminal, against the computer._
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white)
-[![License MIT](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+<img src="docs/icons/python.svg" width="48" height="48" alt="Python" title="Python" />
+<img src="docs/icons/pytest.svg" width="48" height="48" alt="pytest" title="pytest" />
+
+[![License MIT](docs/icons/license-mit.svg)](LICENSE)
 
 [🇧🇷 Português](README.md) | 🇺🇸 English
 
@@ -100,11 +101,12 @@ uv run pytest
 
 ### Structure
 
-Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n`); the comments were added by hand:
+Generated with [PyleTree](https://github.com/davi-furtado/pyletree) (`pyletree -git -d -n -i "docs/icons/*"`); the comments were added by hand:
 
 ```text
 bisca/
 ├── docs/
+│   ├── icons/     # images of this README and their links
 │   └── capa.webp
 ├── tests/         # automated tests
 │   ├── test_cartas.py

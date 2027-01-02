@@ -1,4 +1,5 @@
-"""Menus e mensagens do jogo no terminal.
+"""
+Menus e mensagens do jogo no terminal.
 
 As perguntas usam unsafe_ask() para que Ctrl+C gere KeyboardInterrupt; com ask()
 o cancelamento viraria None e seria confundido com uma resposta.

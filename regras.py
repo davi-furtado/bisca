@@ -9,7 +9,8 @@ def pode_jogar_carta(
     trunfo: Naipe,
     sete_trunfo_jogado: bool,
 ) -> bool:
-    """Verifica se a carta pode ser jogada respeitando a trava do Ás de trunfo.
+    """
+    Verifica se a carta pode ser jogada respeitando a trava do Ás de trunfo.
 
     O Ás é liberado quando o 7 de trunfo já saiu ou quando é a única carta da mão.
     """

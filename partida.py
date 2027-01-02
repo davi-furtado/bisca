@@ -34,7 +34,8 @@ def _montes_vazios() -> dict[Jogador, list[Carta]]:
 
 
 def virar_trunfo(baralho: list[Carta]) -> Carta:
-    """Sorteia a carta do trunfo e a coloca no fundo do baralho.
+    """
+    Sorteia a carta do trunfo e a coloca no fundo do baralho.
 
     Se sair um 7 ou Ás, outra carta é sorteada.
     """
